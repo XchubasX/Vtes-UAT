@@ -1,10 +1,10 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 592 de 592 casos pasaron.
+**✅ TODO BIEN** — 636 de 636 casos pasaron.
 
-- Fecha: 05/11/2026 17:25 (hora de Ciudad de México)
-- Versión probada: `3572a20` + cambios aún sin guardar
-- Duración: 84 s
+- Fecha: 01/12/2026 10:58 (hora de Ciudad de México)
+- Versión probada: `b96dca6` + cambios aún sin guardar
+- Duración: 94 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
@@ -32,6 +32,7 @@
 | 18 | Modo app desde el ícono e inicio de sesión con Google por nuestro dominio | 17 | ✅ |
 | 19 | Avisos de mesa en el celular (completa, suplente que entra y aviso previo) | 96 | ✅ |
 | 20 | Botón «Juez de reglas» (beta privada, en la misma línea que Ligas) | 6 | ✅ |
+| 21 | Meia Lua como plataforma | 44 | ✅ |
 
 ## Todos los casos
 
@@ -726,3 +727,52 @@
 | 4 | lleva a https://juez.eternalschedule.com/beta | ✅ |
 | 5 | con el botón nada se sale de la pantalla (390 px) | ✅ |
 | 6 | sin errores de JavaScript (botón del juez) | ✅ |
+
+### 21. Meia Lua como plataforma
+
+| # | Caso | Resultado |
+|---|---|---|
+| 1 | la plataforma se llama "Meia Lua", no "Succubus Club" | ✅ |
+| 2 | Jyhad dice "Jyhad (puntúa)" en la línea de datos | ✅ |
+| 3 | Meia Lua: sin formato ni contraseña de partida | ✅ |
+| 4 | Meia Lua: Discord se queda, visible para todos | ✅ |
+| 5 | pública sin enlace: invita a buscarla en el lobby | ✅ |
+| 6 | el lobby abre en otra pestaña y sin pasar datos | ✅ |
+| 7 | privada con enlace: quien mira ve el aviso, no el enlace | ✅ |
+| 8 | el enlace de invitación no aparece en la página de quien mira | ✅ |
+| 9 | Lackey sigue igual: LackeyCCG · V5, Discord y contraseña | ✅ |
+| 10 | el enlace de invitación tampoco sale en la tarjeta de otra mesa | ✅ |
+| 11 | una cuenta que no está anotada tampoco ve el enlace | ✅ |
+| 12 | quien no es organizador no ve "Agregar" ni "Editar" enlace | ✅ |
+| 13 | quien está anotado ve "Abrir mesa en Meia Lua" | ✅ |
+| 14 | el botón lleva al enlace de la mesa y abre en otra pestaña | ✅ |
+| 15 | WhatsApp dice "Meia Lua · Jyhad (puntúa)" y el enlace directo a la mesa de Elysium | ✅ |
+| 16 | WhatsApp no lleva el enlace de invitación de Meia Lua | ✅ |
+| 17 | el calendario dice la plataforma y el tipo | ✅ |
+| 18 | el calendario no lleva el enlace de invitación | ✅ |
+| 19 | el organizador ve el enlace y "Editar enlace de invitación" | ✅ |
+| 20 | sin enlace, el organizador ve "Agregar enlace de invitación" | ✅ |
+| 21 | un enlace que no es de Meia Lua se rechaza dentro de la ventana | ✅ |
+| 22 | un enlace de Meia Lua válido se guarda | ✅ |
+| 23 | dejarlo vacío quita el enlace (no guarda texto vacío) | ✅ |
+| 24 | también se puede agregar a una mesa que no lo tenía | ✅ |
+| 25 | la lista de plataformas incluye Meia Lua | ✅ |
+| 26 | con LackeyCCG: formato y contraseña visibles, campos de Meia Lua escondidos | ✅ |
+| 27 | con Meia Lua: tipo y acceso visibles; formato y contraseña escondidos | ✅ |
+| 28 | con Meia Lua: Discord sigue disponible | ✅ |
+| 29 | el tipo empieza en Casual y el acceso en Pública, sin campo de enlace | ✅ |
+| 30 | al elegir Privada aparece el campo del enlace | ✅ |
+| 31 | al volver a Pública se esconde | ✅ |
+| 32 | crear con un enlace que no es de Meia Lua muestra el error y no crea la mesa | ✅ |
+| 33 | crear Jyhad privada guarda plataforma, tipo, enlace y Discord | ✅ |
+| 34 | con Meia Lua no se guardan formato ni contraseña de partida | ✅ |
+| 35 | la ficha de estadísticas no lleva el enlace ni formato | ✅ |
+| 36 | la ventana "Mesa creada" nombra la plataforma Meia Lua | ✅ |
+| 37 | al volver a abrir el formulario queda Meia Lua, Casual y Pública, sin enlace | ✅ |
+| 38 | crear Casual pública guarda tipo casual y ningún enlace | ✅ |
+| 39 | el enlace es opcional: se puede crear sin él | ✅ |
+| 40 | al volver a LackeyCCG reaparecen formato y contraseña | ✅ |
+| 41 | crear con Lackey guarda formato y contraseña, y nada de Meia Lua | ✅ |
+| 42 | "Abrir otra mesa a esta hora" copia Meia Lua y Jyhad | ✅ |
+| 43 | y no copia el enlace de invitación (queda Pública y vacío) | ✅ |
+| 44 | sin errores de JavaScript (Meia Lua) | ✅ |

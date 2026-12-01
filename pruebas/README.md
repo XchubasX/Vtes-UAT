@@ -45,6 +45,7 @@ versión probada. Ese reporte se guarda junto con cada cambio, así queda el his
 | `prueba_08_sorteo.py` | Orden de Asientos: confirmados, una mesa, reparto en mesas de 4 y 5. |
 | `prueba_09_pagina_estadisticas.py` | Acceso a estadísticas y conteo de personas (fechas relativas al mes actual). |
 | `prueba_10_revision_codigo.py` | Sintaxis, versiones `?v=`, huellas de integridad y orden de carga. |
+| `prueba_22_meialua.py` | Meia Lua como plataforma: formulario, tarjetas, enlace de invitación solo para anotados, WhatsApp y calendario. |
 
 Para agregar un grupo nuevo: crear `prueba_NN_tema.py` con `TITULO` y una función
 `correr(nav, r)` que llame `r.caso('descripción', condición, detalle_si_falla)`.
