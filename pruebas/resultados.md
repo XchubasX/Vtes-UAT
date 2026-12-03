@@ -1,10 +1,10 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 645 de 645 casos pasaron.
+**✅ TODO BIEN** — 664 de 664 casos pasaron.
 
-- Fecha: 02/12/2026 22:11 (hora de Ciudad de México)
-- Versión probada: `832c7d7` + cambios aún sin guardar
-- Duración: 96 s
+- Fecha: 03/12/2026 16:37 (hora de Ciudad de México)
+- Versión probada: `b80243b` + cambios aún sin guardar
+- Duración: 95 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
@@ -33,6 +33,7 @@
 | 19 | Avisos de mesa en el celular (completa, suplente que entra y aviso previo) | 96 | ✅ |
 | 20 | Botón «Juez de reglas» (beta privada, en la misma línea que Ligas) | 6 | ✅ |
 | 21 | Meia Lua como plataforma | 53 | ✅ |
+| 22 | Succubus Club: enlace a la sala | 19 | ✅ |
 
 ## Todos los casos
 
@@ -785,3 +786,27 @@
 | 51 | "Acerca de" explica Casual/Jyhad, enlace de 3 días y los 15 minutos de las públicas | ✅ |
 | 52 | "Acerca de" no cuela la frase opcional de sitio independiente | ✅ |
 | 53 | sin errores de JavaScript (Meia Lua) | ✅ |
+
+### 22. Succubus Club: enlace a la sala
+
+| # | Caso | Resultado |
+|---|---|---|
+| 1 | sin sesión: no hay botón y se explica que aparece al anotarse | ✅ |
+| 2 | sin sesión: el enlace no está en la tarjeta | ✅ |
+| 3 | con sesión sin anotarse: tampoco hay botón | ✅ |
+| 4 | anotado: botón "Jugar en Succubus Club" con el nombre de la mesa sin acentos ni signos | ✅ |
+| 5 | el botón abre en otra pestaña y sin acceso a Elysium | ✅ |
+| 6 | se muestra el nombre de la sala | ✅ |
+| 7 | se explica que el primero crea la sala | ✅ |
+| 8 | con contraseña: pide usar la misma en Succubus y la contraseña sigue | ✅ |
+| 9 | sin contraseña: no aparece ese aviso | ✅ |
+| 10 | nombre sin letras ni números: no se ofrece botón | ✅ |
+| 11 | las mesas de LackeyCCG no cambian | ✅ |
+| 12 | el calendario no lleva el enlace de la sala | ✅ |
+| 13 | el organizador ve el botón | ✅ |
+| 14 | sin errores de JavaScript (Succubus, computadora) | ✅ |
+| 15 | celular: dice "Se juega desde computadora" y no hay botón de jugar | ✅ |
+| 16 | celular: "Copiar enlace" copia el enlace de la sala | ✅ |
+| 17 | celular: "Compartir enlace" comparte el mismo enlace | ✅ |
+| 18 | celular: la página no se desplaza a lo ancho | ✅ |
+| 19 | sin errores de JavaScript (Succubus, celular) | ✅ |
