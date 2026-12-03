@@ -1,10 +1,10 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 636 de 636 casos pasaron.
+**✅ TODO BIEN** — 642 de 642 casos pasaron.
 
-- Fecha: 01/12/2026 10:58 (hora de Ciudad de México)
-- Versión probada: `b96dca6` + cambios aún sin guardar
-- Duración: 94 s
+- Fecha: 02/12/2026 20:40 (hora de Ciudad de México)
+- Versión probada: `f5f4208` + cambios aún sin guardar
+- Duración: 93 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
@@ -32,7 +32,7 @@
 | 18 | Modo app desde el ícono e inicio de sesión con Google por nuestro dominio | 17 | ✅ |
 | 19 | Avisos de mesa en el celular (completa, suplente que entra y aviso previo) | 96 | ✅ |
 | 20 | Botón «Juez de reglas» (beta privada, en la misma línea que Ligas) | 6 | ✅ |
-| 21 | Meia Lua como plataforma | 44 | ✅ |
+| 21 | Meia Lua como plataforma | 50 | ✅ |
 
 ## Todos los casos
 
@@ -775,4 +775,10 @@
 | 41 | crear con Lackey guarda formato y contraseña, y nada de Meia Lua | ✅ |
 | 42 | "Abrir otra mesa a esta hora" copia Meia Lua y Jyhad | ✅ |
 | 43 | y no copia el enlace de invitación (queda Pública y vacío) | ✅ |
-| 44 | sin errores de JavaScript (Meia Lua) | ✅ |
+| 44 | con LackeyCCG no se ve ningún texto de ayuda de Meia Lua | ✅ |
+| 45 | con Meia Lua se ve la recomendación de Privada y los 15 minutos | ✅ |
+| 46 | el aviso de 3 días no se ve mientras la mesa es Pública | ✅ |
+| 47 | al elegir Privada se ve que el enlace dura 3 días y cómo resolverlo | ✅ |
+| 48 | los textos de ayuda caben en pantalla de 390 px sin desplazamiento horizontal | ✅ |
+| 49 | el botón de la tarjeta se llama justo "Editar enlace de invitación" (como dice el aviso) | ✅ |
+| 50 | sin errores de JavaScript (Meia Lua) | ✅ |

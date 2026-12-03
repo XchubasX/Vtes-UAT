@@ -153,5 +153,22 @@ def correr(nav, r):
     r.caso('"Abrir otra mesa a esta hora" copia Meia Lua y Jyhad',
            pg.input_value('#tablePlatform') == 'Meia Lua' and pg.is_checked('#tableTipoJyhad') and pg.is_visible('#meiaLuaFields'))
     r.caso('y no copia el enlace de invitación (queda Pública y vacío)', pg.is_checked('#tableAccesoPublica') and pg.input_value('#tableMeiaLink') == '' and not pg.is_visible('#tableMeiaLinkWrap'))
+    # Textos de ayuda (3 días de caducidad y recomendación de Privada); el formulario ya quedó abierto
+    pg.select_option('#tablePlatform', 'Lackey'); pg.wait_for_timeout(100)
+    r.caso('con LackeyCCG no se ve ningún texto de ayuda de Meia Lua',
+           not pg.is_visible('#tableAccesoAyuda') and not pg.is_visible('#tableMeiaLinkCaducidad'))
+    pg.select_option('#tablePlatform', 'Meia Lua'); pg.wait_for_timeout(100)
+    ayuda = pg.inner_text('#tableAccesoAyuda') if pg.is_visible('#tableAccesoAyuda') else ''
+    r.caso('con Meia Lua se ve la recomendación de Privada y los 15 minutos',
+           'recomendamos Privada' in ayuda and '15 minutos' in ayuda, ayuda)
+    r.caso('el aviso de 3 días no se ve mientras la mesa es Pública', not pg.is_visible('#tableMeiaLinkCaducidad'))
+    pg.check('#tableAccesoPrivada'); pg.wait_for_timeout(100)
+    cad = pg.inner_text('#tableMeiaLinkCaducidad') if pg.is_visible('#tableMeiaLinkCaducidad') else ''
+    r.caso('al elegir Privada se ve que el enlace dura 3 días y cómo resolverlo',
+           '3 días' in cad and 'Editar enlace de invitación' in cad, cad)
+    r.caso('los textos de ayuda caben en pantalla de 390 px sin desplazamiento horizontal',
+           pg.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
+    r.caso('el botón de la tarjeta se llama justo "Editar enlace de invitación" (como dice el aviso)',
+           'Editar enlace de invitación' in open('js/tarjetas.js', encoding='utf-8').read())
     err.revisar()
     ctx.close()

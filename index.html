@@ -420,11 +420,13 @@
                   <input type="radio" name="tableAcceso" id="tableAccesoPrivada" value="privada" class="sr-only">Privada (enlace)
                 </label>
               </div>
+              <p id="tableAccesoAyuda" class="text-xs text-zinc-400 mt-1">Para organizar con Elysium recomendamos Privada: una mesa pública de Meia Lua se cierra a los 15 minutos si se queda sin nadie.</p>
             </fieldset>
             <div id="tableMeiaLinkWrap" class="hidden">
               <label for="tableMeiaLink" class="block text-xs font-semibold text-zinc-400 mb-1">Enlace de invitación (opcional)</label>
               <input type="url" id="tableMeiaLink" maxlength="80" placeholder="https://meialua.app.br/mesa?m=..." class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-1.5 text-white text-sm focus:outline-none focus:border-wine-500">
               <p class="text-xs text-zinc-400 mt-1">Solo se aceptan enlaces que empiecen con https://meialua.app.br/mesa?m= . Se puede agregar o cambiar después. Solo lo ven quienes se anotan a la mesa.</p>
+              <p id="tableMeiaLinkCaducidad" class="text-xs text-zinc-400 mt-1">El enlace de una mesa privada de Meia Lua dura 3 días. Si tu partida es más lejana, crea la mesa en Meia Lua más cerca de la fecha y pega el enlace después con «Editar enlace de invitación».</p>
               <p id="tableMeiaLinkError" class="hidden text-xs text-red-400 mt-1" role="alert">Ese enlace no es de Meia Lua. Debe empezar con https://meialua.app.br/mesa?m=</p>
             </div>
           </div>
