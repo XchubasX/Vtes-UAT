@@ -2,9 +2,9 @@
 
 **✅ TODO BIEN** — 664 de 664 casos pasaron.
 
-- Fecha: 03/12/2026 16:37 (hora de Ciudad de México)
-- Versión probada: `b80243b` + cambios aún sin guardar
-- Duración: 95 s
+- Fecha: 03/12/2026 17:34 (hora de Ciudad de México)
+- Versión probada: `108d4a0` + cambios aún sin guardar
+- Duración: 94 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
