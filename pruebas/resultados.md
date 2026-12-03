@@ -1,10 +1,10 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 642 de 642 casos pasaron.
+**✅ TODO BIEN** — 645 de 645 casos pasaron.
 
-- Fecha: 02/12/2026 20:40 (hora de Ciudad de México)
-- Versión probada: `f5f4208` + cambios aún sin guardar
-- Duración: 93 s
+- Fecha: 02/12/2026 22:11 (hora de Ciudad de México)
+- Versión probada: `832c7d7` + cambios aún sin guardar
+- Duración: 96 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
@@ -32,7 +32,7 @@
 | 18 | Modo app desde el ícono e inicio de sesión con Google por nuestro dominio | 17 | ✅ |
 | 19 | Avisos de mesa en el celular (completa, suplente que entra y aviso previo) | 96 | ✅ |
 | 20 | Botón «Juez de reglas» (beta privada, en la misma línea que Ligas) | 6 | ✅ |
-| 21 | Meia Lua como plataforma | 50 | ✅ |
+| 21 | Meia Lua como plataforma | 53 | ✅ |
 
 ## Todos los casos
 
@@ -781,4 +781,7 @@
 | 47 | al elegir Privada se ve que el enlace dura 3 días y cómo resolverlo | ✅ |
 | 48 | los textos de ayuda caben en pantalla de 390 px sin desplazamiento horizontal | ✅ |
 | 49 | el botón de la tarjeta se llama justo "Editar enlace de invitación" (como dice el aviso) | ✅ |
-| 50 | sin errores de JavaScript (Meia Lua) | ✅ |
+| 50 | "Acerca de" lista Meia Lua entre las plataformas de las mesas virtuales | ✅ |
+| 51 | "Acerca de" explica Casual/Jyhad, enlace de 3 días y los 15 minutos de las públicas | ✅ |
+| 52 | "Acerca de" no cuela la frase opcional de sitio independiente | ✅ |
+| 53 | sin errores de JavaScript (Meia Lua) | ✅ |

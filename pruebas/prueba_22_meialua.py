@@ -170,5 +170,12 @@ def correr(nav, r):
            pg.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
     r.caso('el botón de la tarjeta se llama justo "Editar enlace de invitación" (como dice el aviso)',
            'Editar enlace de invitación' in open('js/tarjetas.js', encoding='utf-8').read())
+    # "Acerca de" menciona Meia Lua
+    pg.evaluate("openAboutModal()"); pg.wait_for_timeout(150)
+    acerca = pg.inner_text('#aboutModal')
+    r.caso('"Acerca de" lista Meia Lua entre las plataformas de las mesas virtuales', 'LackeyCCG, Succubus Club o Meia Lua' in acerca)
+    r.caso('"Acerca de" explica Casual/Jyhad, enlace de 3 días y los 15 minutos de las públicas',
+           'Casual o Jyhad' in acerca and '3 días' in acerca and '15 minutos' in acerca)
+    r.caso('"Acerca de" no cuela la frase opcional de sitio independiente', 'sitio independiente' not in acerca)
     err.revisar()
     ctx.close()
