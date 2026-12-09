@@ -9,6 +9,7 @@
 //   window.__setUser(u)    iniciar sesión como u ({uid, displayName}) o null
 //   window.__NEXT_USER__   cuenta que "elige" el botón Entrar con Google
 //   window.__failNext(fn)  simular que Firebase rechaza la próxima escritura
+//   window.__rules(fn)     regla fija: (updates, getAt) => true rechaza la escritura
 // =====================================================================
 (function () {
   const TS = { '.sv': 'timestamp' };
@@ -56,6 +57,7 @@
   function apply(updates) {
     window.__writes.push(clone(updates));
     if (window.__failNext && window.__failNext(updates)) { window.__failNext = null; return Promise.reject(new Error('PERMISSION_DENIED')); }
+    if (window.__rules && window.__rules(updates, getAt)) return Promise.reject(new Error('PERMISSION_DENIED'));
     Object.entries(updates).forEach(([p, v]) => setAt(p, v));
     setTimeout(notify, 0);
     return Promise.resolve();

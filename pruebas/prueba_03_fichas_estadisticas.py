@@ -60,3 +60,29 @@ def correr(nav, r):
     r.caso('mesa y estadísticas se guardan en pasos separados', all(not any(k.startswith('stats/') for k in x) or all(k.startswith('stats/') for k in x) for x in w))
     err.revisar()
     ctx.close()
+
+    # Regla real de Firebase: "owner" solo se escribe si la ficha aún no lo
+    # tiene, y una ficha nueva necesita modality/startAt. Antes del arreglo
+    # (9 dic 2026), unirse reescribía "owner" y se perdía el registro entero.
+    ctx = nuevo_contexto(nav); pg = ctx.new_page(); err = r.errores_de_pagina(pg, 'sin errores de JavaScript (regla de owner)')
+    pg.goto(url_archivo(ruta)); pg.wait_for_timeout(300)
+    pg.evaluate("""() => { window.__rules = (u, getAt) => Object.keys(u).some(k => {
+        const m = k.match(/^stats\\/tablesLog\\/([^/]+)\\/owner$/);
+        if (!m) return false;
+        if (getAt(k) != null) return true;
+        return getAt('stats/tablesLog/' + m[1]) == null && !(('stats/tablesLog/' + m[1] + '/modality') in u);
+    }); }""")
+    pg.evaluate("window.__setUser({uid:'uidA', displayName:'Ana'})"); pg.wait_for_timeout(200)
+    _crear(pg); pg.click('#createdModal button'); pg.wait_for_timeout(200)
+    L = logs(pg); nid = list(L)[0]
+    r.caso('con la regla real: al crear, la ficha guarda al organizador', L[nid].get('owner') == 'uidA', L[nid])
+    for u, n in [('uidB', 'Beto'), ('uidC', 'Caro'), ('uidD', 'Dani')]:
+        pg.evaluate(f"window.__setUser({{uid:'{u}', displayName:'{n}'}})"); pg.wait_for_timeout(200)
+        pg.click(f'#card-custom-{nid} >> text=¡Unirme a esta Mesa!'); pg.wait_for_timeout(100)
+        pg.fill('#joinNick', n); pg.click('#joinSubmitBtn'); pg.wait_for_timeout(400)
+    f = logs(pg)[nid]
+    r.caso('con la regla real: quien se une a una mesa ya creada queda registrado', set(f.get('players', {})) == {'ana', 'beto', 'caro', 'dani'}, f.get('players'))
+    r.caso('con la regla real: la mesa de 4 queda marcada como llena', f.get('filled') is True, f)
+    r.caso('con la regla real: el organizador de la ficha no cambia', f.get('owner') == 'uidA', f.get('owner'))
+    err.revisar()
+    ctx.close()

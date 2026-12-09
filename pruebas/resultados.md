@@ -1,12 +1,18 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 674 de 674 casos pasaron.
+**❌ 1 FALLA(S)** — 678 de 679 casos pasaron.
 
-- Fecha: 09/12/2026 09:59 (hora de Ciudad de México)
-- Versión probada: `22c9667` + cambios aún sin guardar
-- Duración: 99 s
+- Fecha: 09/12/2026 16:28 (hora de Ciudad de México)
+- Versión probada: `c939673` + cambios aún sin guardar
+- Duración: 100 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
+
+## Qué falló
+
+| Grupo | Caso | Detalle |
+|---|---|---|
+| Revisión del código: sintaxis, versiones e integridad | index.html: todos los archivos de js/ con la misma versión ?v= | {'20261209b', '20261209c'} |
 
 ## Resumen por grupo
 
@@ -14,14 +20,14 @@
 |---|---|---|---|
 | 1 | Página principal: sesión, mesas, suplentes y veto | 44 | ✅ |
 | 2 | Limpieza de vencidas, eventos semanales, salir, editar horario y cerrar | 16 | ✅ |
-| 3 | Fichas de estadísticas por cuenta y guardado separado | 12 | ✅ |
+| 3 | Fichas de estadísticas por cuenta y guardado separado | 17 | ✅ |
 | 4 | Aviso de bienvenida y experiencia de uso | 26 | ✅ |
 | 5 | Las 3 páginas: config.js, comun.js, 💬, "Acerca de" y aviso legal | 49 | ✅ |
 | 6 | Arranque: enlace por ciudad y enlace directo a una mesa | 9 | ✅ |
 | 7 | Sitio servido como en GitHub, con sus archivos separados | 8 | ✅ |
 | 8 | Orden de Asientos: confirmados, una mesa y reparto en mesas | 9 | ✅ |
 | 9 | Página de estadísticas: acceso y conteo de personas | 26 | ✅ |
-| 10 | Revisión del código: sintaxis, versiones e integridad | 28 | ✅ |
+| 10 | Revisión del código: sintaxis, versiones e integridad | 28 | ❌ 1 falla(s) |
 | 11 | Tarjetas: fecha y hora al frente, datos de la partida siempre visibles | 39 | ✅ |
 | 12 | Ícono del sitio e instalación en el celular | 11 | ✅ |
 | 13 | Mesas privadas: plegadas al final de la lista | 22 | ✅ |
@@ -124,6 +130,11 @@
 | 10 | las estadísticas rechazadas no se guardan | ✅ |
 | 11 | mesa y estadísticas se guardan en pasos separados | ✅ |
 | 12 | sin errores de JavaScript (estadísticas rechazadas) | ✅ |
+| 13 | con la regla real: al crear, la ficha guarda al organizador | ✅ |
+| 14 | con la regla real: quien se une a una mesa ya creada queda registrado | ✅ |
+| 15 | con la regla real: la mesa de 4 queda marcada como llena | ✅ |
+| 16 | con la regla real: el organizador de la ficha no cambia | ✅ |
+| 17 | sin errores de JavaScript (regla de owner) | ✅ |
 
 ### 4. Aviso de bienvenida y experiencia de uso
 
@@ -302,7 +313,7 @@
 | 14 | index.html: config.js y comun.js van dentro del <body> (App Check lo necesita) | ✅ |
 | 15 | index.html: los programas de jsDelivr tienen versión fija y huella de integridad | ✅ |
 | 16 | index.html: arranque.js se carga al final | ✅ |
-| 17 | index.html: todos los archivos de js/ con la misma versión ?v= | ✅ |
+| 17 | index.html: todos los archivos de js/ con la misma versión ?v= | ❌ {'20261209b', '20261209c'} |
 | 18 | sorteo.html: sintaxis correcta del código dentro de la página | ✅ |
 | 19 | sorteo.html: todos los archivos propios que carga existen | ✅ |
 | 20 | sorteo.html: carga config.js antes que comun.js | ✅ |
