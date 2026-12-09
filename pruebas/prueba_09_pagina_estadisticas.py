@@ -100,6 +100,7 @@ def correr(nav, r):
     seed45 = {'admins': {'uidA': True}, 'stats': {'tablesLog': {
         'c5a': f45(2, 5), 'c5b': f45(3, 5), 'c4': f45(2, 4), 'c3': f45(4, 3), 'c1': f45(5, 1),
         'pres': _ficha(hace2(2), ['p1', 'p2', 'p3', 'p4', 'p5'], 'p1', 'presencial')}}}
+    for _k in ('c5a', 'c4', 'c3'): seed45['stats']['tablesLog'][_k]['format'] = 'standard'
     ctx = nuevo_contexto(nav); pg = ctx.new_page(); err = r.errores_de_pagina(pg, 'sin errores de JavaScript (mesas de 4 y de 5)')
     pg.goto(url_archivo(armar_pagina('estadisticas.html', seed45, 'est_45.html'))); pg.wait_for_timeout(300)
     pg.click('#gateLoginBtn'); pg.wait_for_timeout(400)
@@ -112,5 +113,8 @@ def correr(nav, r):
     h = ' '.join(pg.inner_text('#ansHeat').split())
     r.caso('mapa de calor: solo cuenta las 2 mesas que llegaron a 5', 'llegaron a 5 jugadores' in h and ('2 mesas' in h or '1 mesa' in h), h)
     r.caso('mapa de calor: el texto explica que son mesas de 5', 'llegaron a 5 jugadores, según el día' in pg.inner_text('body'))
+    fm = ' '.join(pg.inner_text('[aria-labelledby="hFmt"] table').split())
+    r.caso('tabla de formatos: la columna se llama «Llegaron a 5»', 'Llegaron a 5' in fm and 'Se llenaron' not in fm, fm)
+    r.caso('tabla de formatos: Standard 33% (1 de 3) y «+1 en 4» debajo', '33% (1 de 3) +1 en 4' in fm, fm)
     err.revisar()
     ctx.close()

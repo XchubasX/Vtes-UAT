@@ -1,10 +1,10 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 688 de 688 casos pasaron.
+**✅ TODO BIEN** — 690 de 690 casos pasaron.
 
-- Fecha: 09/12/2026 16:58 (hora de Ciudad de México)
-- Versión probada: `15f78b4` + cambios aún sin guardar
-- Duración: 101 s
+- Fecha: 09/12/2026 17:19 (hora de Ciudad de México)
+- Versión probada: `7b4d227` + cambios aún sin guardar
+- Duración: 102 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
@@ -20,7 +20,7 @@
 | 6 | Arranque: enlace por ciudad y enlace directo a una mesa | 9 | ✅ |
 | 7 | Sitio servido como en GitHub, con sus archivos separados | 8 | ✅ |
 | 8 | Orden de Asientos: confirmados, una mesa y reparto en mesas | 9 | ✅ |
-| 9 | Página de estadísticas: acceso y conteo de personas | 33 | ✅ |
+| 9 | Página de estadísticas: acceso y conteo de personas | 35 | ✅ |
 | 10 | Revisión del código: sintaxis, versiones e integridad | 28 | ✅ |
 | 11 | Tarjetas: fecha y hora al frente, datos de la partida siempre visibles | 39 | ✅ |
 | 12 | Ícono del sitio e instalación en el celular | 11 | ✅ |
@@ -294,7 +294,9 @@
 | 30 | «¿Se llenan?»: dos barras por semana y un solo número en la última | ✅ |
 | 31 | mapa de calor: solo cuenta las 2 mesas que llegaron a 5 | ✅ |
 | 32 | mapa de calor: el texto explica que son mesas de 5 | ✅ |
-| 33 | sin errores de JavaScript (mesas de 4 y de 5) | ✅ |
+| 33 | tabla de formatos: la columna se llama «Llegaron a 5» | ✅ |
+| 34 | tabla de formatos: Standard 33% (1 de 3) y «+1 en 4» debajo | ✅ |
+| 35 | sin errores de JavaScript (mesas de 4 y de 5) | ✅ |
 
 ### 10. Revisión del código: sintaxis, versiones e integridad
 
