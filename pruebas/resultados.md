@@ -1,10 +1,10 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 664 de 664 casos pasaron.
+**✅ TODO BIEN** — 674 de 674 casos pasaron.
 
-- Fecha: 03/12/2026 17:34 (hora de Ciudad de México)
-- Versión probada: `108d4a0` + cambios aún sin guardar
-- Duración: 94 s
+- Fecha: 09/12/2026 09:52 (hora de Ciudad de México)
+- Versión probada: `ca416ca` + cambios aún sin guardar
+- Duración: 98 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
@@ -34,6 +34,7 @@
 | 20 | Botón «Juez de reglas» (beta privada, en la misma línea que Ligas) | 6 | ✅ |
 | 21 | Meia Lua como plataforma | 53 | ✅ |
 | 22 | Succubus Club: enlace a la sala | 19 | ✅ |
+| 23 | Link de mapa y WhatsApp (presenciales) | 10 | ✅ |
 
 ## Todos los casos
 
@@ -810,3 +811,18 @@
 | 17 | celular: "Compartir enlace" comparte el mismo enlace | ✅ |
 | 18 | celular: la página no se desplaza a lo ancho | ✅ |
 | 19 | sin errores de JavaScript (Succubus, celular) | ✅ |
+
+### 23. Link de mapa y WhatsApp (presenciales)
+
+| # | Caso | Resultado |
+|---|---|---|
+| 1 | acepta links de Google Maps (corto, largo, por país) | ✅ |
+| 2 | rechaza búsquedas de Google, http, otros sitios, texto, vacío y links de más de 300 caracteres | ✅ |
+| 3 | con link de Maps: la invitación lo incluye | ✅ |
+| 4 | con búsqueda de Google: la invitación sale completa pero sin ese link | ✅ |
+| 5 | sin mapa: la invitación sale completa | ✅ |
+| 6 | tarjeta con link de Maps: muestra "Ver mapa" | ✅ |
+| 7 | tarjeta con búsqueda: dice "Link de mapa no válido" y no enlaza a Google | ✅ |
+| 8 | calendario: no incluye el link malo | ✅ |
+| 9 | editar con una búsqueda de Google: se rechaza con la explicación de Compartir | ✅ |
+| 10 | sin errores de JavaScript (mapa y WhatsApp) | ✅ |
