@@ -2,9 +2,9 @@
 
 **✅ TODO BIEN** — 674 de 674 casos pasaron.
 
-- Fecha: 09/12/2026 09:52 (hora de Ciudad de México)
-- Versión probada: `ca416ca` + cambios aún sin guardar
-- Duración: 98 s
+- Fecha: 09/12/2026 09:59 (hora de Ciudad de México)
+- Versión probada: `22c9667` + cambios aún sin guardar
+- Duración: 99 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
@@ -816,7 +816,7 @@
 
 | # | Caso | Resultado |
 |---|---|---|
-| 1 | acepta links de Google Maps (corto, largo, por país) | ✅ |
+| 1 | acepta links de Google Maps y los cortos del botón Compartir (maps.app.goo.gl, share.google, g.co/kgs, g.page) | ✅ |
 | 2 | rechaza búsquedas de Google, http, otros sitios, texto, vacío y links de más de 300 caracteres | ✅ |
 | 3 | con link de Maps: la invitación lo incluye | ✅ |
 | 4 | con búsqueda de Google: la invitación sale completa pero sin ese link | ✅ |

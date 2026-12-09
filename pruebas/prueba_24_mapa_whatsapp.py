@@ -25,11 +25,12 @@ def correr(nav, r):
 
     # ---- Qué links se aceptan ----
     ok = ['https://maps.app.goo.gl/AbC123', 'https://goo.gl/maps/AbC123', 'https://www.google.com/maps/place/Darkwing',
-          'https://google.com/maps?q=dragon', 'https://maps.google.com/?q=dragon', 'https://www.google.com.mx/maps/place/X']
-    mal = [BUSQUEDA, 'https://www.google.com/search?q=darkwing', 'http://maps.app.goo.gl/AbC123', 'https://ejemplo.com/maps',
+          'https://google.com/maps?q=dragon', 'https://maps.google.com/?q=dragon', 'https://www.google.com.mx/maps/place/X',
+          'https://share.google/AbC123xyz', 'https://g.co/kgs/AbC123', 'https://g.page/darkwing']
+    mal = [BUSQUEDA, 'https://www.google.com/search?q=darkwing', 'http://maps.app.goo.gl/AbC123', 'https://ejemplo.com/maps', 'https://share.google.evil.com/x', 'https://g.co/otra/AbC',
            'https://maps.google.com.evil.com/x', 'texto cualquiera', '', 'https://maps.app.goo.gl/' + 'a' * 300]
     val = lambda u: pg.evaluate('(u) => isGoogleMapsUrl(u)', u)
-    r.caso('acepta links de Google Maps (corto, largo, por país)', all(val(u) for u in ok), [u for u in ok if not val(u)])
+    r.caso('acepta links de Google Maps y los cortos del botón Compartir (maps.app.goo.gl, share.google, g.co/kgs, g.page)', all(val(u) for u in ok), [u for u in ok if not val(u)])
     r.caso('rechaza búsquedas de Google, http, otros sitios, texto, vacío y links de más de 300 caracteres', not any(val(u) for u in mal), [u for u in mal if val(u)])
 
     # ---- Mensaje de WhatsApp ----

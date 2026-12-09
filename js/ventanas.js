@@ -295,7 +295,7 @@ function isValidHttpUrl(str) {
 }
 
 // Link de Google Maps válido para un evento presencial: https, de Google Maps
-// (maps.app.goo.gl, google.com/maps, maps.google.com) y de máximo 300 caracteres.
+// (maps.app.goo.gl, share.google, g.co/kgs, g.page, google.com/maps, maps.google.com) y de máximo 300 caracteres.
 // Los links largos o de otro tipo (por ejemplo una búsqueda de Google) hacían que
 // WhatsApp en iPhone descartara el resto de la invitación (probado 9 dic 2026).
 const MAPS_LINK_MAX = 300;
@@ -305,13 +305,15 @@ function isGoogleMapsUrl(str) {
   try { u = new URL(str); } catch (e) { return false; }
   if (u.protocol !== 'https:') return false;
   const host = u.hostname.toLowerCase().replace(/^www\./, '');
-  if (host === 'maps.app.goo.gl') return true;
+  // Links cortos que genera el botón Compartir de Google (Maps, app de Google, ficha de negocio)
+  if (host === 'maps.app.goo.gl' || host === 'share.google' || host === 'g.page') return true;
+  if (host === 'g.co') return u.pathname.startsWith('/kgs/');
   if (host === 'goo.gl') return u.pathname.startsWith('/maps');
   if (/^maps\.google\.(com|com?\.[a-z]{2}|[a-z]{2})$/.test(host)) return true;
   if (/^google\.(com|com?\.[a-z]{2}|[a-z]{2})$/.test(host)) return u.pathname === '/maps' || u.pathname.startsWith('/maps/');
   return false;
 }
-const MAPS_LINK_ERROR = 'Pega un link de Google Maps: en Maps toca Compartir → Copiar enlace (empieza con https://maps.app.goo.gl/…).';
+const MAPS_LINK_ERROR = 'Pega un link de Google Maps: en Maps toca Compartir → Copiar enlace (empieza con https://maps.app.goo.gl/… o https://share.google/…).';
 
 // Texto seguro para usar dentro de onclick="miFuncion('...')"
 // (evita que un nick con apóstrofe, como D'Artagnan, rompa el botón)
