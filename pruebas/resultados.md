@@ -1,18 +1,12 @@
 # Resultados de las pruebas
 
-**❌ 1 FALLA(S)** — 678 de 679 casos pasaron.
+**✅ TODO BIEN** — 679 de 679 casos pasaron.
 
-- Fecha: 09/12/2026 16:28 (hora de Ciudad de México)
-- Versión probada: `c939673` + cambios aún sin guardar
+- Fecha: 09/12/2026 16:30 (hora de Ciudad de México)
+- Versión probada: `6c696ba` + cambios aún sin guardar
 - Duración: 100 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
-
-## Qué falló
-
-| Grupo | Caso | Detalle |
-|---|---|---|
-| Revisión del código: sintaxis, versiones e integridad | index.html: todos los archivos de js/ con la misma versión ?v= | {'20261209b', '20261209c'} |
 
 ## Resumen por grupo
 
@@ -27,7 +21,7 @@
 | 7 | Sitio servido como en GitHub, con sus archivos separados | 8 | ✅ |
 | 8 | Orden de Asientos: confirmados, una mesa y reparto en mesas | 9 | ✅ |
 | 9 | Página de estadísticas: acceso y conteo de personas | 26 | ✅ |
-| 10 | Revisión del código: sintaxis, versiones e integridad | 28 | ❌ 1 falla(s) |
+| 10 | Revisión del código: sintaxis, versiones e integridad | 28 | ✅ |
 | 11 | Tarjetas: fecha y hora al frente, datos de la partida siempre visibles | 39 | ✅ |
 | 12 | Ícono del sitio e instalación en el celular | 11 | ✅ |
 | 13 | Mesas privadas: plegadas al final de la lista | 22 | ✅ |
@@ -313,7 +307,7 @@
 | 14 | index.html: config.js y comun.js van dentro del <body> (App Check lo necesita) | ✅ |
 | 15 | index.html: los programas de jsDelivr tienen versión fija y huella de integridad | ✅ |
 | 16 | index.html: arranque.js se carga al final | ✅ |
-| 17 | index.html: todos los archivos de js/ con la misma versión ?v= | ❌ {'20261209b', '20261209c'} |
+| 17 | index.html: todos los archivos de js/ con la misma versión ?v= | ✅ |
 | 18 | sorteo.html: sintaxis correcta del código dentro de la página | ✅ |
 | 19 | sorteo.html: todos los archivos propios que carga existen | ✅ |
 | 20 | sorteo.html: carga config.js antes que comun.js | ✅ |
