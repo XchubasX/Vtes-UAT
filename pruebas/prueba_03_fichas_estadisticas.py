@@ -33,6 +33,7 @@ def correr(nav, r):
         pg.fill('#joinNick', n); pg.click('#joinSubmitBtn'); pg.wait_for_timeout(300)
     f = logs(pg)[nid]
     r.caso('cada jugador que se une queda con su cuenta', set(f['uids']) == {'uidA', 'uidB', 'uidC', 'uidD'}, f['uids'])
+    r.caso('mesa con 5 jugadores: queda marcada como llena y como "llegó a 5"', f.get('filled') is True and f.get('filled5') is True, f)
     pg.evaluate("window.__setUser({uid:'uidE', displayName:'Eli'})"); pg.wait_for_timeout(200)
     pg.click(f'#card-custom-{nid} >> text=Apuntarme como suplente'); pg.wait_for_timeout(100)
     pg.fill('#joinNick', 'Eli'); pg.click('#joinSubmitBtn'); pg.wait_for_timeout(300)
@@ -83,6 +84,7 @@ def correr(nav, r):
     f = logs(pg)[nid]
     r.caso('con la regla real: quien se une a una mesa ya creada queda registrado', set(f.get('players', {})) == {'ana', 'beto', 'caro', 'dani'}, f.get('players'))
     r.caso('con la regla real: la mesa de 4 queda marcada como llena', f.get('filled') is True, f)
+    r.caso('mesa con 4 jugadores: NO queda marcada como "llegó a 5"', 'filled5' not in f, f)
     r.caso('con la regla real: el organizador de la ficha no cambia', f.get('owner') == 'uidA', f.get('owner'))
     err.revisar()
     ctx.close()

@@ -89,3 +89,28 @@ def correr(nav, r):
     r.caso('sin datos de cuentas: mensaje de espera', 'Todavía no hay mesas registradas con cuentas' in pg2.inner_text('#chartPeople'))
     err2.revisar()
     ctx.close()
+
+    # --- Mesas de 4 y de 5 (9 dic 2026): filled5 = llegó a 5; filled sin filled5 = se quedó en 4
+    hace2 = lambda d: (datetime.now(timezone.utc) - timedelta(days=d)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    def f45(d, n):
+        x = _ficha(hace2(d), [f'j{i}' for i in range(n)], 'j0')
+        if n >= 4: x['filled'] = True
+        if n >= 5: x['filled5'] = True
+        return x
+    seed45 = {'admins': {'uidA': True}, 'stats': {'tablesLog': {
+        'c5a': f45(2, 5), 'c5b': f45(3, 5), 'c4': f45(2, 4), 'c3': f45(4, 3), 'c1': f45(5, 1),
+        'pres': _ficha(hace2(2), ['p1', 'p2', 'p3', 'p4', 'p5'], 'p1', 'presencial')}}}
+    ctx = nuevo_contexto(nav); pg = ctx.new_page(); err = r.errores_de_pagina(pg, 'sin errores de JavaScript (mesas de 4 y de 5)')
+    pg.goto(url_archivo(armar_pagina('estadisticas.html', seed45, 'est_45.html'))); pg.wait_for_timeout(300)
+    pg.click('#gateLoginBtn'); pg.wait_for_timeout(400)
+    k = ' '.join(pg.inner_text('#kpis').split())
+    r.caso('cifra del resumen: «Mesas virtuales que llegaron a 5» 40% (2 de 5) y 1 que se quedó en 4', 'Mesas virtuales que llegaron a 5 40%' in k and '2 de 5 en 8 semanas · 1 más se quedaron en 4' in k, k)
+    a = ' '.join(pg.inner_text('#ansFill').split())
+    r.caso('«¿Se llenan?»: 40% llegaron a 5, 1 (20%) se quedó en 4 y 2 con 3 o menos', '40% de las mesas virtuales llegaron a 5 jugadores (2 de 5)' in a and 'Otras 1 (20%) se quedaron en 4 y 2 con 3 o menos' in a, a)
+    r.caso('«¿Se llenan?»: leyenda con «Llegaron a 5» y «Se quedaron en 4»', 'Llegaron a 5' in pg.inner_text('[aria-labelledby="h2"]') and 'Se quedaron en 4' in pg.inner_text('[aria-labelledby="h2"]'))
+    r.caso('«¿Se llenan?»: dos barras por semana y un solo número en la última', pg.locator('#chartFill text.val').count() == 1)
+    h = ' '.join(pg.inner_text('#ansHeat').split())
+    r.caso('mapa de calor: solo cuenta las 2 mesas que llegaron a 5', 'llegaron a 5 jugadores' in h and ('2 mesas' in h or '1 mesa' in h), h)
+    r.caso('mapa de calor: el texto explica que son mesas de 5', 'llegaron a 5 jugadores, según el día' in pg.inner_text('body'))
+    err.revisar()
+    ctx.close()

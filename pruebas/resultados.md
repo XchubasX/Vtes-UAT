@@ -1,10 +1,10 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 679 de 679 casos pasaron.
+**✅ TODO BIEN** — 688 de 688 casos pasaron.
 
-- Fecha: 09/12/2026 16:30 (hora de Ciudad de México)
-- Versión probada: `6c696ba` + cambios aún sin guardar
-- Duración: 100 s
+- Fecha: 09/12/2026 16:58 (hora de Ciudad de México)
+- Versión probada: `15f78b4` + cambios aún sin guardar
+- Duración: 101 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
 
@@ -14,13 +14,13 @@
 |---|---|---|---|
 | 1 | Página principal: sesión, mesas, suplentes y veto | 44 | ✅ |
 | 2 | Limpieza de vencidas, eventos semanales, salir, editar horario y cerrar | 16 | ✅ |
-| 3 | Fichas de estadísticas por cuenta y guardado separado | 17 | ✅ |
+| 3 | Fichas de estadísticas por cuenta y guardado separado | 19 | ✅ |
 | 4 | Aviso de bienvenida y experiencia de uso | 26 | ✅ |
 | 5 | Las 3 páginas: config.js, comun.js, 💬, "Acerca de" y aviso legal | 49 | ✅ |
 | 6 | Arranque: enlace por ciudad y enlace directo a una mesa | 9 | ✅ |
 | 7 | Sitio servido como en GitHub, con sus archivos separados | 8 | ✅ |
 | 8 | Orden de Asientos: confirmados, una mesa y reparto en mesas | 9 | ✅ |
-| 9 | Página de estadísticas: acceso y conteo de personas | 26 | ✅ |
+| 9 | Página de estadísticas: acceso y conteo de personas | 33 | ✅ |
 | 10 | Revisión del código: sintaxis, versiones e integridad | 28 | ✅ |
 | 11 | Tarjetas: fecha y hora al frente, datos de la partida siempre visibles | 39 | ✅ |
 | 12 | Ícono del sitio e instalación en el celular | 11 | ✅ |
@@ -116,19 +116,21 @@
 | 2 | al crear: la ficha guarda la cuenta del organizador | ✅ |
 | 3 | persona anotada por el organizador: cuenta por nick, no por cuenta | ✅ |
 | 4 | cada jugador que se une queda con su cuenta | ✅ |
-| 5 | el suplente no cuenta como jugador (solo en suplentes) | ✅ |
-| 6 | el suplente que sube queda con su cuenta; el que salió se conserva | ✅ |
-| 7 | sin errores de JavaScript | ✅ |
-| 8 | el nombre de la mesa está limitado a 60 caracteres | ✅ |
-| 9 | si las estadísticas fallan, la mesa se crea igual y aparece el aviso de éxito | ✅ |
-| 10 | las estadísticas rechazadas no se guardan | ✅ |
-| 11 | mesa y estadísticas se guardan en pasos separados | ✅ |
-| 12 | sin errores de JavaScript (estadísticas rechazadas) | ✅ |
-| 13 | con la regla real: al crear, la ficha guarda al organizador | ✅ |
-| 14 | con la regla real: quien se une a una mesa ya creada queda registrado | ✅ |
-| 15 | con la regla real: la mesa de 4 queda marcada como llena | ✅ |
-| 16 | con la regla real: el organizador de la ficha no cambia | ✅ |
-| 17 | sin errores de JavaScript (regla de owner) | ✅ |
+| 5 | mesa con 5 jugadores: queda marcada como llena y como "llegó a 5" | ✅ |
+| 6 | el suplente no cuenta como jugador (solo en suplentes) | ✅ |
+| 7 | el suplente que sube queda con su cuenta; el que salió se conserva | ✅ |
+| 8 | sin errores de JavaScript | ✅ |
+| 9 | el nombre de la mesa está limitado a 60 caracteres | ✅ |
+| 10 | si las estadísticas fallan, la mesa se crea igual y aparece el aviso de éxito | ✅ |
+| 11 | las estadísticas rechazadas no se guardan | ✅ |
+| 12 | mesa y estadísticas se guardan en pasos separados | ✅ |
+| 13 | sin errores de JavaScript (estadísticas rechazadas) | ✅ |
+| 14 | con la regla real: al crear, la ficha guarda al organizador | ✅ |
+| 15 | con la regla real: quien se une a una mesa ya creada queda registrado | ✅ |
+| 16 | con la regla real: la mesa de 4 queda marcada como llena | ✅ |
+| 17 | mesa con 4 jugadores: NO queda marcada como "llegó a 5" | ✅ |
+| 18 | con la regla real: el organizador de la ficha no cambia | ✅ |
+| 19 | sin errores de JavaScript (regla de owner) | ✅ |
 
 ### 4. Aviso de bienvenida y experiencia de uso
 
@@ -286,6 +288,13 @@
 | 24 | sin errores de JavaScript (personas) | ✅ |
 | 25 | sin datos de cuentas: mensaje de espera | ✅ |
 | 26 | sin errores de JavaScript (sin datos de cuentas) | ✅ |
+| 27 | cifra del resumen: «Mesas virtuales que llegaron a 5» 40% (2 de 5) y 1 que se quedó en 4 | ✅ |
+| 28 | «¿Se llenan?»: 40% llegaron a 5, 1 (20%) se quedó en 4 y 2 con 3 o menos | ✅ |
+| 29 | «¿Se llenan?»: leyenda con «Llegaron a 5» y «Se quedaron en 4» | ✅ |
+| 30 | «¿Se llenan?»: dos barras por semana y un solo número en la última | ✅ |
+| 31 | mapa de calor: solo cuenta las 2 mesas que llegaron a 5 | ✅ |
+| 32 | mapa de calor: el texto explica que son mesas de 5 | ✅ |
+| 33 | sin errores de JavaScript (mesas de 4 y de 5) | ✅ |
 
 ### 10. Revisión del código: sintaxis, versiones e integridad
 
