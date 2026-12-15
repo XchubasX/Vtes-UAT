@@ -1,12 +1,18 @@
 # Resultados de las pruebas
 
-**✅ TODO BIEN** — 690 de 690 casos pasaron.
+**❌ 1 FALLA(S)** — 688 de 689 casos pasaron.
 
-- Fecha: 09/12/2026 17:19 (hora de Ciudad de México)
-- Versión probada: `7b4d227` + cambios aún sin guardar
-- Duración: 102 s
+- Fecha: 14/12/2026 21:56 (hora de Ciudad de México)
+- Versión probada: `25fa657` + cambios aún sin guardar
+- Duración: 105 s
 - Grupos corridos: todos
 - Cómo se prueba: navegador automatizado con Firebase simulado (no toca datos reales). No sustituye la revisión en el sitio de pruebas: estilos y servicios de Google reales solo se ven ahí.
+
+## Qué falló
+
+| Grupo | Caso | Detalle |
+|---|---|---|
+| Página de estadísticas: acceso y conteo de personas | «¿Se llenan?»: dos barras por semana y un solo número en la última |  |
 
 ## Resumen por grupo
 
@@ -20,7 +26,7 @@
 | 6 | Arranque: enlace por ciudad y enlace directo a una mesa | 9 | ✅ |
 | 7 | Sitio servido como en GitHub, con sus archivos separados | 8 | ✅ |
 | 8 | Orden de Asientos: confirmados, una mesa y reparto en mesas | 9 | ✅ |
-| 9 | Página de estadísticas: acceso y conteo de personas | 35 | ✅ |
+| 9 | Página de estadísticas: acceso y conteo de personas | 35 | ❌ 1 falla(s) |
 | 10 | Revisión del código: sintaxis, versiones e integridad | 28 | ✅ |
 | 11 | Tarjetas: fecha y hora al frente, datos de la partida siempre visibles | 39 | ✅ |
 | 12 | Ícono del sitio e instalación en el celular | 11 | ✅ |
@@ -31,7 +37,7 @@
 | 17 | Botón «Ligas y torneos» (enlace al sitio de ligas del mismo entorno) | 7 | ✅ |
 | 18 | Modo app desde el ícono e inicio de sesión con Google por nuestro dominio | 17 | ✅ |
 | 19 | Avisos de mesa en el celular (completa, suplente que entra y aviso previo) | 96 | ✅ |
-| 20 | Botón «Juez de reglas» (beta privada, en la misma línea que Ligas) | 6 | ✅ |
+| 20 | Sin botón «Juez de reglas» (juez desactivado) | 5 | ✅ |
 | 21 | Meia Lua como plataforma | 53 | ✅ |
 | 22 | Succubus Club: enlace a la sala | 19 | ✅ |
 | 23 | Link de mapa y WhatsApp (presenciales) | 10 | ✅ |
@@ -291,7 +297,7 @@
 | 27 | cifra del resumen: «Mesas virtuales que llegaron a 5» 40% (2 de 5) y 1 que se quedó en 4 | ✅ |
 | 28 | «¿Se llenan?»: 40% llegaron a 5, 1 (20%) se quedó en 4 y 2 con 3 o menos | ✅ |
 | 29 | «¿Se llenan?»: leyenda con «Llegaron a 5» y «Se quedaron en 4» | ✅ |
-| 30 | «¿Se llenan?»: dos barras por semana y un solo número en la última | ✅ |
+| 30 | «¿Se llenan?»: dos barras por semana y un solo número en la última | ❌  |
 | 31 | mapa de calor: solo cuenta las 2 mesas que llegaron a 5 | ✅ |
 | 32 | mapa de calor: el texto explica que son mesas de 5 | ✅ |
 | 33 | tabla de formatos: la columna se llama «Llegaron a 5» | ✅ |
@@ -735,16 +741,15 @@
 | 95 | computadora con navegador sin avisos: la ventana no se ofrece | ✅ |
 | 96 | sin la llave pública en config.js la ventana no aparece | ✅ |
 
-### 20. Botón «Juez de reglas» (beta privada, en la misma línea que Ligas)
+### 20. Sin botón «Juez de reglas» (juez desactivado)
 
 | # | Caso | Resultado |
 |---|---|---|
-| 1 | se ve el botón «Juez de reglas» | ✅ |
-| 2 | va antes del botón de Ligas | ✅ |
-| 3 | los botones de Juez y Ligas comparten el mismo contenedor | ✅ |
-| 4 | lleva a https://juez.eternalschedule.com/beta | ✅ |
-| 5 | con el botón nada se sale de la pantalla (390 px) | ✅ |
-| 6 | sin errores de JavaScript (botón del juez) | ✅ |
+| 1 | no hay botón del juez | ✅ |
+| 2 | ningún enlace lleva al juez | ✅ |
+| 3 | el botón de Ligas sigue visible | ✅ |
+| 4 | nada se sale de la pantalla (390 px) | ✅ |
+| 5 | sin errores de JavaScript (portada sin juez) | ✅ |
 
 ### 21. Meia Lua como plataforma
 
